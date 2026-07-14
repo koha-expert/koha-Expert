@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Library Systems &amp; Digital Repository Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B2430;
+    --card:#F0EAD6;
+    --card-shadow:#d9d0b0;
+    --green:#1F3D2B;
+    --green-dark:#152A1E;
+    --brass:#B8956A;
+    --stamp:#A13D2B;
+    --paper:#FAF7EE;
+    --line:#c9c0a0;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3,.display{
+    font-family:'Lora', serif;
+    font-weight:700;
+    margin:0;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace; letter-spacing:0.03em;}
+  a{color:inherit;}
+
+  /* ===== Top rail ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--green);
+    color:var(--paper);
+    padding:14px 6vw;
+    display:flex; justify-content:space-between; align-items:center;
+    border-bottom:3px solid var(--brass);
+  }
+  header .brand{
+    font-family:'Lora', serif; font-weight:700; font-size:1.05rem;
+  }
+  header .brand small{
+    display:block; font-family:'IBM Plex Mono', monospace; font-weight:400;
+    font-size:0.65rem; letter-spacing:0.12em; color:var(--brass); margin-top:2px;
+  }
+  nav{display:flex; gap:26px; font-size:0.8rem;}
+  nav a{
+    text-decoration:none; color:var(--paper); opacity:0.85;
+    font-family:'IBM Plex Mono', monospace; letter-spacing:0.04em;
+  }
+  nav a:hover{opacity:1; color:var(--brass);}
+
+  /* ===== Hero: the catalog card ===== */
+  .hero{
+    padding:90px 6vw 70px;
+    display:flex; justify-content:center;
+  }
+  .catalog-card{
+    max-width:760px; width:100%;
+    background:var(--card);
+    border:1px solid var(--card-shadow);
+    box-shadow:0 1px 0 var(--card-shadow), 0 14px 34px rgba(21,42,30,0.18);
+    padding:46px 50px 40px;
+    position:relative;
+  }
+  .catalog-card::before{
+    content:"";
+    position:absolute; left:38px; top:0; bottom:0; width:1px;
+    background:repeating-linear-gradient(var(--brass) 0 3px, transparent 3px 7px);
+    opacity:0.5;
+  }
+  .card-rule{
+    display:flex; justify-content:space-between; align-items:baseline;
+    border-bottom:1px solid var(--ink); padding-bottom:10px; margin-bottom:22px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.08em;
+  }
+  .call-number{ color:var(--stamp); font-weight:600; }
+  .catalog-card h1{ font-size:2.5rem; line-height:1.12; margin-bottom:14px;}
+  .catalog-card .role{
+    font-family:'IBM Plex Mono', monospace; font-size:0.85rem; color:var(--green);
+    letter-spacing:0.04em; margin-bottom:18px;
+  }
+  .catalog-card p.desc{ font-size:1rem; max-width:56ch; color:#3a3428; }
+  .stamp{
+    position:absolute; right:44px; top:42px;
+    border:2px solid var(--stamp); color:var(--stamp);
+    font-family:'IBM Plex Mono', monospace; font-size:0.68rem; font-weight:600;
+    padding:6px 10px; transform:rotate(6deg); letter-spacing:0.08em;
+    opacity:0.85;
+  }
+  .cta-row{ display:flex; gap:14px; margin-top:30px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; letter-spacing:0.04em;
+    padding:12px 20px; border:1px solid var(--ink); text-decoration:none;
+    background:transparent; color:var(--ink); transition:all .18s ease;
+  }
+  .btn.primary{ background:var(--green); color:var(--paper); border-color:var(--green);}
+  .btn:hover{ background:var(--stamp); color:var(--paper); border-color:var(--stamp);}
+
+  /* ===== Section shell ===== */
+  section{ padding:64px 6vw; max-width:1180px; margin:0 auto; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
+    letter-spacing:0.14em; color:var(--stamp); margin-bottom:10px; text-transform:uppercase;
+  }
+  .section-title{ font-size:1.9rem; margin-bottom:36px; max-width:32ch;}
+
+  /* ===== Skills = drawer labels ===== */
+  .drawers{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
+  }
+  .drawer{
+    border:1px solid var(--line); background:var(--card); padding:26px 24px;
+    position:relative;
+  }
+  .drawer .tag{
+    position:absolute; top:-11px; left:20px; background:var(--brass); color:var(--green-dark);
+    font-family:'IBM Plex Mono', monospace; font-size:0.65rem; padding:3px 10px; letter-spacing:0.08em;
+  }
+  .drawer h3{ font-size:1.2rem; margin:10px 0 10px;}
+  .drawer p{ font-size:0.9rem; color:#3a3428; margin:0 0 12px;}
+  .drawer ul{ margin:0; padding-left:18px; font-size:0.85rem; color:#3a3428;}
+  .drawer ul li{ margin-bottom:4px;}
+
+  /* ===== Showcase (screenshots as display cases) ===== */
+  .showcase-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:28px;
+  }
+  .exhibit{
+    background:var(--green);
+    color:var(--paper);
+    padding:4px;
+  }
+  .exhibit-frame{
+    border:1px dashed rgba(250,247,238,0.45);
+    min-height:230px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:28px 20px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--brass);
+    gap:8px;
+  }
+  .exhibit-caption{
+    padding:16px 18px 18px;
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.03em;
+  }
+  .exhibit-caption .name{ font-family:'Lora', serif; font-size:1.05rem; }
+  .exhibit-caption .status{ color:var(--brass); }
+  .exhibit img{ width:100%; display:block; object-fit:cover; }
+
+  /* ===== Roadmap / DSpace status ===== */
+  .status-strip{
+    border:1px solid var(--line); background:var(--card);
+    padding:26px 30px; display:flex; justify-content:space-between; align-items:center; gap:24px;
+    flex-wrap:wrap;
+  }
+  .status-strip .stage{ text-align:center; }
+  .status-strip .stage .dot{
+    width:12px; height:12px; border-radius:50%; margin:0 auto 8px;
+    border:2px solid var(--green);
+  }
+  .status-strip .stage.done .dot{ background:var(--green); }
+  .status-strip .stage.active .dot{ background:var(--stamp); border-color:var(--stamp); }
+  .status-strip .stage span{ font-family:'IBM Plex Mono', monospace; font-size:0.7rem; letter-spacing:0.05em; display:block; }
+  .status-strip .arrow{ color:var(--brass); font-size:1.1rem; }
+
+  /* ===== Services / proposal ===== */
+  .service-list{ border-top:1px solid var(--ink); }
+  .service-row{
+    display:grid; grid-template-columns:80px 1fr 1fr; gap:20px;
+    padding:20px 0; border-bottom:1px solid var(--line); align-items:baseline;
+  }
+  .service-row .num{ font-family:'IBM Plex Mono', monospace; color:var(--stamp); font-size:0.85rem;}
+  .service-row h4{ font-family:'Lora', serif; font-size:1.1rem; margin:0 0 4px;}
+  .service-row p{ margin:0; font-size:0.88rem; color:#3a3428;}
+
+  /* ===== Contact ===== */
+  .contact-card{
+    background:var(--green); color:var(--paper);
+    padding:50px 6vw; text-align:center;
+  }
+  .contact-card h2{ font-size:1.8rem; margin-bottom:14px;}
+  .contact-card p{ opacity:0.85; margin-bottom:26px;}
+  .contact-card .btn{ border-color:var(--paper); color:var(--paper);}
+  .contact-card .btn:hover{ background:var(--brass); border-color:var(--brass); color:var(--green-dark);}
+
+  footer{
+    padding:26px 6vw; font-family:'IBM Plex Mono', monospace; font-size:0.7rem;
+    color:#7a7358; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  @media (max-width:760px){
+    header{ flex-direction:column; gap:10px; align-items:flex-start; }
+    nav{ gap:16px; flex-wrap:wrap; }
+    .catalog-card{ padding:32px 24px 30px; }
+    .catalog-card h1{ font-size:1.9rem; }
+    .stamp{ position:static; display:inline-block; margin-top:16px; transform:rotate(0);}
+    .drawers{ grid-template-columns:1fr; }
+    .showcase-grid{ grid-template-columns:1fr; }
+    .service-row{ grid-template-columns:50px 1fr; }
+    .service-row > div:last-child{ grid-column:1 / -1; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; }
+  }
+
+  :focus-visible{ outline:2px solid var(--stamp); outline-offset:2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Library Systems Desk<small>KOHA · DSPACE · CALIBRE</small></div>
+  <nav>
+    <a href="#skills">Holdings</a>
+    <a href="#showcase">Reading Room</a>
+    <a href="#roadmap">Accessions</a>
+    <a href="#services">Proposal</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="catalog-card">
+    <div class="stamp">AVAILABLE<br>FOR HIRE</div>
+    <div class="card-rule">
+      <span class="call-number">Z 678.9 .L52</span>
+      <span>CATALOGUE ENTRY · 001</span>
+    </div>
+    <h1>Library Automation<br>&amp; Digital Repository Services</h1>
+    <div class="role">Koha ILS · DSpace Repository · Calibre eBook Management</div>
+    <p class="desc">
+      I set up, catalogue, and maintain the systems a modern library runs on — from the public search
+      catalogue patrons use every day, to the digital repository that preserves a university's research output.
+      This page is a working sample of that setup.
+    </p>
+    <div class="cta-row">
+      <a href="#showcase" class="btn primary">View the Catalogue</a>
+      <a href="#services" class="btn">See the Proposal</a>
+    </div>
+  </div>
+</div>
+
+<section id="skills">
+  <div class="eyebrow">Holdings — What's on the Shelf</div>
+  <h2 class="section-title">Three systems, one reading experience</h2>
+  <div class="drawers">
+    <div class="drawer">
+      <span class="tag">OPAC</span>
+      <h3>Koha ILS</h3>
+      <p>Integrated Library System configuration and day-to-day administration.</p>
+      <ul>
+        <li>Catalogue setup &amp; MARC records</li>
+        <li>Circulation, fines &amp; patron accounts</li>
+        <li>OPAC customisation for public search</li>
+      </ul>
+    </div>
+    <div class="drawer">
+      <span class="tag">REPOSITORY</span>
+      <h3>DSpace</h3>
+      <p>Institutional repository for theses, research papers, and archival collections.</p>
+      <ul>
+        <li>Community &amp; collection structure</li>
+        <li>Metadata schema &amp; submission workflow</li>
+        <li>Open access &amp; DOI/handle assignment</li>
+      </ul>
+    </div>
+    <div class="drawer">
+      <span class="tag">EBOOKS</span>
+      <h3>Calibre</h3>
+      <p>eBook library management and format conversion for digital lending.</p>
+      <ul>
+        <li>Library organisation &amp; metadata cleanup</li>
+        <li>Format conversion (EPUB, MOBI, PDF)</li>
+        <li>Content server for browser access</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="showcase">
+  <div class="eyebrow">Reading Room</div>
+  <h2 class="section-title">Systems in use at my university</h2>
+  <div class="showcase-grid">
+    <div class="exhibit">
+      <div class="exhibit-frame">
+        <span>◧ EXHIBIT A</span>
+        <span>Koha OPAC screenshot goes here<br>(replace this frame with your image)</span>
+      </div>
+      <div class="exhibit-caption">
+        <span class="name">Koha Public Catalogue</span>
+        <span class="status">LIVE</span>
+      </div>
+    </div>
+    <div class="exhibit">
+      <div class="exhibit-frame">
+        <span>◧ EXHIBIT B</span>
+        <span>Calibre library screenshot goes here<br>(replace this frame with your image)</span>
+      </div>
+      <div class="exhibit-caption">
+        <span class="name">Calibre eBook Library</span>
+        <span class="status">LIVE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="eyebrow">Accessions in Progress</div>
+  <h2 class="section-title">What's being catalogued next</h2>
+  <div class="status-strip">
+    <div class="stage done"><div class="dot"></div><span>KOHA<br>DEPLOYED</span></div>
+    <div class="arrow">—</div>
+    <div class="stage done"><div class="dot"></div><span>CALIBRE<br>DEPLOYED</span></div>
+    <div class="arrow">—</div>
+    <div class="stage active"><div class="dot"></div><span>DSPACE<br>IN PROGRESS</span></div>
+    <div class="arrow">—</div>
+    <div class="stage"><div class="dot"></div><span>FULL SUITE<br>PLANNED</span></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="eyebrow">The Proposal</div>
+  <h2 class="section-title">What I can set up for your institution</h2>
+  <div class="service-list">
+    <div class="service-row">
+      <div class="num">01</div>
+      <div><h4>Koha OPAC Setup</h4></div>
+      <div><p>Install, configure, and customise Koha so patrons can search your full print collection online.</p></div>
+    </div>
+    <div class="service-row">
+      <div class="num">02</div>
+      <div><h4>DSpace Repository</h4></div>
+      <div><p>Stand up a repository for theses, journal articles, and research data with proper metadata and access control.</p></div>
+    </div>
+    <div class="service-row">
+      <div class="num">03</div>
+      <div><h4>Calibre eBook Service</h4></div>
+      <div><p>Organise and serve your eBook collection with a browsable, searchable content server.</p></div>
+    </div>
+    <div class="service-row">
+      <div class="num">04</div>
+      <div><h4>Staff Training</h4></div>
+      <div><p>Hands-on training for library staff on cataloguing, circulation, and repository submission workflows.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="contact-card" id="contact">
+  <h2>Ready to modernise your library systems?</h2>
+  <p>Get in touch to discuss Koha, DSpace, or Calibre setup for your institution.</p>
+  <a href="mailto:youremail@example.com" class="btn">youremail@example.com</a>
+</div>
+
+<footer>
+  <span>Library Systems Desk — Portfolio Catalogue</span>
+  <span class="mono">CALL NO. Z678.9.L52 · REV. 2026</span>
+</footer>
+
+</body>
+</html>
